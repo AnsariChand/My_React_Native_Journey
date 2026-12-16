@@ -1,0 +1,1490 @@
+Day 06 — The Ultimate React Native Series
+Fundamental Concepts: Core Components and APIs
+Beginner level
+Practical learning
+Windows + Expo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+Welcome to Day 06! Today we are entering one of the most important parts of React Native development.
+
+Ab tak humne React Native ka introduction, prerequisites, learning strategy, React Native ka purpose aur getting started ke topics cover kiye hain.
+
+Aaj hum samjhenge ki actual mobile application ki screen kaise banti hai aur mobile phone ke features ko JavaScript se kaise control karte hain.
+
+Today's main goal: React Native ke Core Components aur APIs ke beech difference samajhna, aur khud ek small mobile screen build karna.
+1. Learning objectives
+Aaj ke lesson ke end tak tum:
+1. Core Components ka meaning samjhoge.
+2. Components aur APIs ka difference samjhoge.
+3. View, Text, Image aur ScrollView use kar paoge.
+4. TextInput aur Pressable se user interaction bana paoge.
+5. FlatList se lists display kar paoge.
+6. StyleSheet aur ActivityIndicator samjhoge.
+7. React Native APIs ka basic purpose samjhoge.
+8. Ek small practical mobile application bana paoge.
+Study time: Approximately 3 hours.
+2. Official documentation
+Ye official documentation hamare primary references honge:
+- React Native — Core Components and APIs
+- View
+- Text
+- Image
+- ScrollView
+- FlatList
+- TextInput
+- Pressable
+- StyleSheet
+Documentation ko English mein padhna bhi practice karna. Professional developers regularly documentation use karte hain.
+3. What are Core Components?
+Sabse pehle ek simple example samjho.
+
+Suppose tum Instagram jaisi mobile application bana rahe ho. Us application mein:
+- Profile photo dikhani hai.
+- Username dikhana hai.
+- Posts ki list dikhani hai.
+- Search input dena hai.
+- Like button banana hai.
+- Screen ko scroll karna hai.
+Ye sab banane ke liye React Native humein kuch ready-made building blocks deta hai. Inhi ko Core Components kehte hain.
+
+Definition: Core Components are built-in, reusable UI building blocks provided by React Native to create mobile application interfaces.
+
+Real-life example:
+
+Ghar banane ke liye bricks, doors, windows aur walls chahiye. Waise hi mobile application banane ke liye View, Text, Image, TextInput jaise components chahiye.
+How do Core Components work?
+
+
+
+
+
+
+
+
+dev.to
+
+
+Tum JavaScript aur JSX mein components likhte ho. React Native unhe Android aur iOS ke corresponding native UI elements mein render karta hai.
+
+For example:
+React Native	Purpose
+View	Container
+Text	Display text
+Image	Display images
+TextInput	Accept user input
+Pressable	Handle touches
+FlatList	Display lists
+ScrollView	Scroll content
+
+Official explanation: Core Components and Native Components. 
+React Native+1
+
+4. What are APIs in React Native?
+Ab second important concept samjho.
+
+API ka full form hai Application Programming Interface.
+
+Simple language mein:
+
+API ek aisa interface hai jo tumhare JavaScript code ko kisi functionality ya system service ke saath interact karne deta hai.
+
+Example:
+
+Tum apni application mein ek button banate ho:
+
+Show Alert
+
+User button press karta hai aur phone par ek popup message show hota hai.
+
+Iske liye React Native ka Alert API use kar sakte ho.
+import { Alert } from 'react-native';
+
+Alert.alert('Hello!', 'Welcome to my app.');
+
+
+Yahan:
+- Alert React Native se import hua.
+- Alert.alert() popup open karta hai.
+- First argument title hai.
+- Second argument message hai.
+Components vs APIs
+Ye difference interviews mein bhi important hai.
+Core Components	APIs
+UI create karte hain	Functionality access karte hain
+Screen par elements render karte hain	System services ya operations perform karte hain
+Example: View	Example: Alert
+Example: Text	Example: Dimensions
+Example: FlatList	Example: Platform
+
+Remember: Har API UI create nahi karti. Kuch APIs background mein functionality provide karti hain.
+
+For example:
+- Alert – popup dialog.
+- Dimensions – screen dimensions.
+- Platform – Android/iOS identify karna.
+- Linking – external links ya other apps open karna.
+- Vibration – supported devices par vibration trigger karna.
+Official reference: React Native Components and APIs. 
+React Native+1
+
+
+5. Understanding the most important Core Components
+Aaj hum 9 important components study karenge.
+5.1 View — The container
+
+
+
+
+
+
+
+
+
+
+What is View?
+
+View React Native ka most fundamental container component hai.
+
+
+HTML background hai toh ise approximately HTML ke div jaisa samajh sakte ho.
+
+Why?
+
+Multiple elements ko group karne, layout arrange karne aur styling apply karne ke liye.
+
+Example:
+import { View, Text } from 'react-native';
+
+function App() {
+  return (
+    <View>
+      <Text>Hello Student!</Text>
+      <Text>Welcome to React Native.</Text>
+    </View>
+  );
+}
+
+export default App;
+
+
+Explanation:
+1. import se components import kiye.
+2. function App() ek React component hai.
+3. return batata hai screen par kya render karna hai.
+4. View ek container hai.
+5. Text screen par words display karta hai.
+6. export default App component ko export karta hai.
+When to use: Almost every screen mein.
+
+Official docs: View documentation.
+5.2 Text — Display information
+
+
+
+
+
+
+
+
+
+
+What is Text?
+
+Screen par text display karne ke liye use hota hai.
+
+
+HTML mein p, h1, span jaise elements hote hain. React Native mein text ke liye Text use hota hai.
+import { View, Text } from 'react-native';
+
+function App() {
+  return (
+    <View>
+      <Text>My First App</Text>
+      <Text>Learning React Native</Text>
+    </View>
+  );
+}
+
+
+Important:
+
+React Native mein normal text ko directly View ke andar nahi likhte. Text ko Text component mein wrap karna hota hai.
+
+Styling example:
+<Text style={{ fontSize: 24, fontWeight: 'bold' }}>
+  Welcome!
+</Text>
+
+
+When to use: Headings, descriptions, labels, prices, messages etc.
+
+Official docs: Text documentation.
+5.3 Image — Display pictures
+
+
+
+
+
+
+
+
+
+
+What is Image?
+
+Mobile screen par images display karne ke liye.
+
+
+Example:
+import { Image } from 'react-native';
+
+<Image
+  source={{
+    uri: 'https://reactnative.dev/img/tiny_logo.png'
+  }}
+  style={{
+    width: 100,
+    height: 100
+  }}
+/>
+
+
+Important points:
+- source batata hai image kahan se aayegi.
+- uri remote image ka address hai.
+- width image ki width hai.
+- height image ki height hai.
+Local image ke liye:
+<Image
+  source={require('./assets/profile.png')}
+  style={{ width: 100, height: 100 }}
+/>
+
+
+Real-life example: Instagram profile picture, product image, app logo.
+
+Official docs: Image documentation.
+5.4 TextInput — Taking input from users
+
+
+
+
+
+
+
+
+
+
+What is TextInput?
+
+User se text ya information receive karne ke liye.
+
+
+Example:
+import { TextInput } from 'react-native';
+
+<TextInput
+  placeholder="Enter your name"
+  />
+
+
+Isse keyboard open karne wala input field display hoga.
+
+Common props:
+Prop	Purpose
+placeholder	Hint display karta hai
+value	Current input value
+onChangeText	Text change hone par function call
+secureTextEntry	Password hide karta hai
+keyboardType	Keyboard type control karta hai
+multiline	Multiple lines allow karta hai
+
+Example:
+<TextInput
+  placeholder="Enter your email"
+  keyboardType="email-address"
+  autoCapitalize="none"
+/>
+
+
+When to use: Login, registration, search, comments, forms.
+
+Official docs: TextInput documentation.
+5.5 Pressable — Making elements interactive
+
+
+
+
+
+
+
+
+
+
+What is Pressable?
+
+User ke touch interactions ko detect karne wala component.
+
+
+Example:
+import { Pressable, Text, Alert } from 'react-native';
+
+<Pressable
+  onPress={() => Alert.alert('Button Pressed')}
+>
+  <Text>Click Me</Text>
+</Pressable>
+
+
+Important prop:
+- onPress – User tap kare toh function execute hota hai.
+- onLongPress – User long press kare toh function execute hota hai.
+- disabled – Interaction disable kar sakte ho.
+Real-life example: Login button, Add Task button, Submit button.
+
+Official docs: Pressable documentation.
+5.6 ScrollView — Scrolling content
+
+
+
+
+
+
+
+
+
+
+What is ScrollView?
+
+Jab content screen se bada ho jaata hai toh scrolling provide karta hai.
+
+
+Example:
+import { ScrollView, Text } from 'react-native';
+
+<ScrollView>
+  <Text>Chapter 1</Text>
+  <Text>Chapter 2</Text>
+  <Text>Chapter 3</Text>
+  <Text>Chapter 4</Text>
+</ScrollView>
+
+
+When to use:
+- Long forms
+- Settings screens
+- Profile screens
+- Small lists of content
+Important: ScrollView apne saare children render karta hai, chahe wo screen par visible hon ya nahi.
+
+Isliye bahut badi lists ke liye FlatList better hai. 
+React Native
+
+
+Official docs: ScrollView documentation.
+5.7 FlatList — Displaying lists efficiently
+
+
+
+
+
+
+
+
+
+
+What is FlatList?
+
+Large or changing data collections ko efficiently display karne ke liye.
+
+
+Suppose tumhare paas 1000 students ki list hai.
+
+Kya tum 1000 individual Text components manually likhoge?
+
+Bilkul nahi!
+
+Hum data array aur FlatList use karenge.
+
+Example:
+import { FlatList, Text } from 'react-native';
+
+const students = [
+  { id: '1', name: 'Rahul' },
+  { id: '2', name: 'Aman' },
+  { id: '3', name: 'Chand' },
+];
+
+<FlatList
+  data={students}
+  keyExtractor={(item) => item.id}
+  renderItem={({ item }) => (
+    <Text>{item.name}</Text>
+  )}
+/>
+
+
+Samjho:
+- data: Information ki list.
+- keyExtractor: Har item ki unique identity.
+- renderItem: Har item ka UI kaise dikhega.
+- item.name: Current student ka name.
+Real-life examples: WhatsApp chats, Instagram feed, contacts, products.
+
+Official docs: FlatList documentation. 
+React Native+1
+
+ScrollView vs FlatList
+ScrollView	FlatList
+All children render karta hai	Visible items ko efficiently render karta hai
+Small content	Large data collections
+Simple implementation	Data-driven lists
+Manual children	data + renderItem
+
+Interview ke liye ye difference zaroor yaad rakhna.
+5.8 StyleSheet — Organizing styles
+HTML/CSS jaante ho, isliye ye topic tumhare liye comparatively easy hoga.
+
+React Native mein styling JavaScript objects ke through hoti hai.
+
+Example:
+import { View, Text, StyleSheet } from 'react-native';
+
+function App() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Hello World</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: 'blue',
+  },
+});
+
+export default App;
+
+
+Important CSS differences:
+CSS	React Native
+background-color	backgroundColor
+font-size	fontSize
+font-weight	fontWeight
+margin-top	marginTop
+border-radius	borderRadius
+
+CSS mein properties kebab-case mein likhte ho. React Native mein mostly camelCase use hota hai.
+
+Official docs: StyleSheet documentation.
+5.9 ActivityIndicator — Loading indicator
+
+
+
+
+
+
+
+
+
+
+What is ActivityIndicator?
+
+Jab application data load kar rahi hoti hai toh loading indicator show karta hai.
+
+
+Example:
+import { ActivityIndicator } from 'react-native';
+
+<ActivityIndicator
+  size="large"
+  color="blue"
+/>
+
+
+Real-life example: Login process, API data fetching, uploading files.
+
+Official docs: ActivityIndicator documentation.
+
+6. Important React Native APIs
+Ab components ke baad kuch useful APIs samajhte hain.
+API 1: Alert
+Popup message display karne ke liye.
+import { Alert } from 'react-native';
+
+Alert.alert(
+  'Success',
+  'Your task has been completed!'
+);
+
+
+API 2: Dimensions
+Device window ki width aur height obtain karne ke liye.
+import { Dimensions } from 'react-native';
+
+const screenWidth = Dimensions.get('window').width;
+const screenHeight = Dimensions.get('window').height;
+
+console.log(screenWidth);
+console.log(screenHeight);
+
+
+Example: Responsive design banate waqt useful.
+
+Note: Screen size change ho sakta hai, jaise orientation change hone par. Dynamic layouts ke liye useWindowDimensions bhi seekhna important hai.
+
+Documentation: Dimensions API.
+API 3: Platform
+Check karna ki application Android par run ho rahi hai ya iOS par.
+import { Platform } from 'react-native';
+
+if (Platform.OS === 'android') {
+  console.log('Running on Android');
+} else {
+  console.log('Running on iOS');
+}
+
+
+Possible values:
+- android
+- ios
+- Other supported platforms, such as web
+Real-life example: Android aur iOS ke liye different behavior implement karna.
+
+Documentation: Platform API.
+API 4: Linking
+External website ya supported URL open karne ke liye.
+import { Linking } from 'react-native';
+
+Linking.openURL('https://reactnative.dev');
+
+
+Real-life example: Privacy Policy, Help Center, website links.
+
+Documentation: Linking API.
+API 5: Vibration
+Supported device par vibration trigger karne ke liye.
+import { Vibration } from 'react-native';
+
+Vibration.vibrate(500);
+
+
+500 milliseconds ka duration hai.
+
+Documentation: Vibration API.
+
+Important: Android aur iOS ke behavior, permissions aur capabilities kuch APIs mein different ho sakte hain.
+
+7. Practical Implementation — Build Your First Student Task App
+Main practical task
+Ab theory ko practically implement karenge.
+
+Hum ek simple Student Task App banayenge jisme:
+- App heading display hogi.
+- User task type kar sakega.
+- Add Task button hoga.
+- Tasks ki list show hogi.
+- Task complete mark kar sakenge.
+- Empty list message show hoga.
+Is ek project mein hum multiple Core Components aur APIs use karenge.
+
+
+
+
+
+
+
+
+
+
+Step 1: Open your existing project
+Windows mein VS Code open karo aur apna existing Expo project open karo.
+
+Important: Naya project create mat karna. Apne existing learning project ko use karo.
+Step 2: Open App.js
+Project structure approximately:
+my-app/
+│
+├── assets/
+├── node_modules/
+├── App.js
+├── package.json
+└── app.json
+
+
+Tumhare project mein App.js ki jagah app/index.tsx bhi ho sakti hai. Agar Expo Router project hai toh apni existing home screen file use karna.
+Step 3: Write this code
+App.js mein existing code replace karke ye code likho:
+
+import React, { useState } from 'react';
+
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  FlatList,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+
+export default function App() {
+  const [task, setTask] = useState('');
+
+  const [tasks, setTasks] = useState([
+    { id: '1', title: 'Learn React Native', completed: false },
+    { id: '2', title: 'Practice Core Components', completed: false },
+  ]);
+
+  const addTask = () => {
+    if (task.trim() === '') {
+      Alert.alert('Error', 'Please enter a task');
+      return;
+    }
+
+    const newTask = {
+      id: Date.now().toString(),
+      title: task,
+      completed: false,
+    };
+
+    setTasks([...tasks, newTask]);
+    setTask('');
+  };
+
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((item) =>
+        item.id === id
+          ? { ...item, completed: !item.completed }
+          : item
+      )
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>My Study Tasks</Text>
+
+      <Text style={styles.subtitle}>
+        Complete your daily learning goals.
+      </Text>
+
+      <View style={styles.inputContainer}>
+        <TextInput
+          style={styles.input}
+          placeholder="Enter your task..."
+          value={task}
+          onChangeText={setTask}
+        />
+
+        <Pressable
+          style={styles.addButton}
+          onPress={addTask}
+        >
+          <Text style={styles.buttonText}>Add</Text>
+        </Pressable>
+      </View>
+
+      <FlatList
+        data={tasks}
+        keyExtractor={(item) => item.id}
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            No tasks available. Add your first task!
+          </Text>
+        }
+        renderItem={({ item }) => (
+          <Pressable
+            style={styles.taskCard}
+            onPress={() => toggleTask(item.id)}
+          >
+            <Text
+              style={[
+                styles.taskText,
+                item.completed && styles.completedTask,
+              ]}
+            >
+              {item.completed ? '✓ ' : '○ '}
+              {item.title}
+            </Text>
+          </Pressable>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FA',
+    padding: 20,
+    paddingTop: 60,
+  },
+
+  heading: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#172554',
+  },
+
+  subtitle: {
+    fontSize: 14,
+    color: '#64748B',
+    marginTop: 8,
+    marginBottom: 25,
+  },
+
+  inputContainer: {
+    flexDirection: 'row',
+    marginBottom: 20,
+    gap: 10,
+  },
+
+  input: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 10,
+    padding: 14,
+    fontSize: 16,
+  },
+
+  addButton: {
+    backgroundColor: '#2563EB',
+    paddingHorizontal: 22,
+    justifyContent: 'center',
+    borderRadius: 10,
+  },
+
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+  },
+
+  taskCard: {
+    backgroundColor: '#FFFFFF',
+    padding: 18,
+    marginBottom: 12,
+    borderRadius: 10,
+  },
+
+  taskText: {
+    fontSize: 16,
+    color: '#1E293B',
+  },
+
+  completedTask: {
+    textDecorationLine: 'line-through',
+    color: '#94A3B8',
+  },
+
+  emptyText: {
+    textAlign: 'center',
+    color: '#64748B',
+    marginTop: 30,
+  },
+});
+
+
+
+Step 4: Understand the code line by line
+Code ko blindly copy mat karna. Har section ka purpose samjho.
+
+A. Import section
+import React, { useState } from 'react';
+
+
+- React: React functionality.
+- useState: Component ke andar changing data manage karne ke liye Hook.
+import {
+  View,
+  Text,
+  TextInput,
+  Pressable,
+  FlatList,
+  StyleSheet,
+  Alert,
+} from 'react-native';
+
+
+Hum React Native ke required building blocks import kar rahe hain.
+
+B. Component section
+export default function App() {
+
+
+Ye hamara main component hai. Application is component ka UI render karegi.
+
+C. State section
+const [task, setTask] = useState('');
+
+
+Yahan do concepts hain:
+- task current input value hai.
+- setTask us value ko update karta hai.
+- '' initial empty value hai.
+const [tasks, setTasks] = useState([
+  { id: '1', title: 'Learn React Native', completed: false },
+  { id: '2', title: 'Practice Core Components', completed: false },
+]);
+
+
+Yahan tasks ek array hai.
+
+Array ka matlab multiple values ko ek collection mein store karna.
+
+Har task ek object hai jisme:
+- id: Unique identifier.
+- title: Task ka name.
+- completed: Task complete hua ya nahi.
+D. Add Task function
+const addTask = () => {
+
+
+Ye function tab execute hoga jab user Add button press karega.
+if (task.trim() === '') {
+  Alert.alert('Error', 'Please enter a task');
+  return;
+}
+
+
+Agar input empty hai toh alert show hoga.
+
+trim() extra spaces remove karta hai.
+
+return function ko wahi stop kar deta hai.
+const newTask = {
+  id: Date.now().toString(),
+  title: task,
+  completed: false,
+};
+
+
+Naya task object create hota hai.
+
+Date.now() current timestamp deta hai. Hum ise string mein convert karke temporary ID bana rahe hain.
+setTasks([...tasks, newTask]);
+
+
+Ye bahut important JavaScript concept hai.
+
+...tasks ko spread operator kehte hain.
+
+Ye existing tasks ko preserve karke new task add karta hai.
+setTask('');
+
+
+Task add hone ke baad input field empty ho jaati hai.
+
+E. Toggle task
+const toggleTask = (id) => {
+
+
+Ye function selected task ki ID receive karta hai.
+tasks.map((item) =>
+  item.id === id
+    ? { ...item, completed: !item.completed }
+    : item
+)
+
+
+map() array ke har item ko check karta hai.
+- ID match hui toh completed status change hoga.
+- ID match nahi hui toh old item same rahega.
+! boolean value reverse karta hai.
+- false becomes true.
+- true becomes false.
+F. User Interface
+<TextInput
+  value={task}
+  onChangeText={setTask}
+/>
+
+
+User jo type karega, wo task state mein save hoga.
+<Pressable onPress={addTask}>
+
+
+Button press hone par addTask function chalega.
+<FlatList
+  data={tasks}
+  renderItem={({ item }) => (
+    <Text>{item.title}</Text>
+  )}
+/>
+
+
+Ye array ke tasks ko automatically list mein display karta hai.
+
+G. Styling
+const styles = StyleSheet.create({
+
+
+Yahan hum apne components ki styling organize kar rahe hain.
+
+Tum CSS jaante ho, toh tumhe fontSize, padding, margin, backgroundColor jaise properties familiar lagenge.
+Step 5: Run the application
+VS Code terminal mein:
+npx expo start
+
+
+Apne Android phone par Expo Go se QR code scan karo.
+Expected result
+- App open hogi.
+- Do initial tasks show honge.
+- New task add hoga.
+- Task press karne par complete mark hoga.
+- Empty task add karne par alert aayega.
+Abhi tum khud code likhna aur run karna. Main tumhara code review karunga.
+
+8. Understanding the relationship between components
+Ek important concept aur samjho: Components independently kaam karne ke bajaye ek doosre ke andar bhi use ho sakte hain.
+
+For example:
+App (Parent Component)
+
+Main application
+
+
+Header
+
+Text
+
+
+Input
+
+TextInput
+
+
+Task List
+
+FlatList + Pressable + Text
+
+
+
+
+Parent component ke andar child components hote hain.
+
+Is approach ko component composition kehte hain.
+
+Real applications mein hum ek hi file mein saara code nahi rakhte. Components ko separate files mein divide karte hain, jisse application maintain karna easy hota hai.
+
+Aage chal kar hum ye professional structure detail mein seekhenge.
+9. Common mistakes and debugging
+Error	Reason	Solution
+Text not displaying	Text outside Text	Use Text component
+Image not showing	Invalid URI or missing dimensions	Check source and size
+Button not working	Incorrect onPress	Check function
+FlatList warning	Missing unique keys	Use keyExtractor
+Input not updating	Missing state update	Use onChangeText
+Styling not working	Incorrect property names	Use camelCase
+
+One important rule: React Native styling is not exactly the same as browser CSS. Some CSS properties and selectors do not work in React Native.
+10. Practical exercises — 15 questions
+Exercises ko independently solve karna. Complete solutions abhi nahi de raha hoon.
+Beginner level
+Exercise 1 — Welcome Screen
+- Create a View.
+- Add a Text component.
+- Display your name.
+- Make the text bold.
+Expected result: A simple welcome screen.
+
+Exercise 2 — Profile Card
+- Use View, Text, and Image.
+- Display a profile picture.
+- Show your name and profession.
+Exercise 3 — Styling Practice
+- Create three text components.
+- Give each a different color.
+- Change font size and weight.
+Exercise 4 — User Input
+- Create a TextInput.
+- Add a placeholder.
+- Allow users to enter their name.
+Exercise 5 — Button Interaction
+- Create a Pressable.
+- On pressing it, display an alert.
+Intermediate level
+Exercise 6 — Login Form
+- Create email and password inputs.
+- Use secureTextEntry.
+- Add a login button.
+Exercise 7 — Scrollable Screen
+- Create a ScrollView.
+- Add at least 15 text items.
+- Make the screen scrollable.
+Exercise 8 — Student List
+- Create an array of 5 students.
+- Display them using FlatList.
+- Use unique IDs.
+Exercise 9 — Loading Indicator
+- Display ActivityIndicator.
+- Show a loading message below it.
+Exercise 10 — Platform Detection
+- Import Platform.
+- Check whether the app is running on Android or iOS.
+- Display the platform name.
+Advanced level
+Exercise 11 — Add Task Feature
+
+Create a task input and add button. Display newly entered tasks using FlatList.
+
+Exercise 12 — Complete Task
+
+Add a completed property to each task. Pressing a task should toggle its completed status.
+
+Exercise 13 — Empty State
+
+If there are no tasks, display:
+
+No tasks available!
+
+Exercise 14 — Responsive Screen
+
+Use Dimensions or useWindowDimensions to adjust a component's width based on the available screen width.
+
+Exercise 15 — Mini Student Dashboard
+
+Combine:
+- View
+- Text
+- Image
+- TextInput
+- Pressable
+- FlatList
+- StyleSheet
+- Alert
+Create a small student dashboard with a list of activities and an interactive add feature.
+
+11. Mini Project — Student Dashboard
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Project objective: A single-screen student dashboard.
+
+Requirements:
+1. Display a welcome heading.
+2. Display a student profile.
+3. Show a list of daily activities.
+4. Allow adding a new activity.
+5. Allow marking activities as complete.
+6. Show an alert when input is empty.
+Our practical implementation in Section 7 already gives you the basic working task-list functionality.
+
+For now, don't add databases, authentication, navigation or external packages. Focus on understanding today's components.
+12. Interview questions and answers — English only
+Beginner
+Q1. What are Core Components in React Native?
+
+Answer: Core Components are built-in UI building blocks provided by React Native. Examples include View, Text, Image, TextInput, and ScrollView.
+
+Q2. What is the purpose of the View component?
+
+Answer: View is a fundamental container component used to organize and style other UI elements.
+
+Q3. What is the difference between View and Text?
+
+Answer: View is primarily used for layout and grouping elements, while Text is used to display textual content.
+Intermediate
+Q4. What is the difference between ScrollView and FlatList?
+
+Answer: ScrollView renders all its children, while FlatList efficiently renders items in a large or changing list.
+
+Q5. What is TextInput used for?
+
+Answer: TextInput allows users to enter text through the device keyboard.
+
+Q6. What is Pressable?
+
+Answer: Pressable is a component that detects touch interactions such as pressing and long pressing.
+
+Q7. What is StyleSheet.create()?
+
+Answer: StyleSheet.create() provides an organized way to define and manage component styles in React Native.
+Advanced and scenario-based
+Q8. Why should FlatList be preferred for large datasets?
+
+Answer: FlatList supports efficient list rendering and avoids rendering every item simultaneously, helping improve memory usage and performance.
+
+Q9. What is the purpose of the Platform API?
+
+Answer: The Platform API identifies the platform on which an application is running and allows developers to implement platform-specific behavior.
+
+Q10. What is the difference between a Core Component and a React Native API?
+
+Answer: Core Components primarily describe and render UI elements, whereas APIs provide programmatic access to device capabilities and other system functionality.
+
+13. Commonly used additional components and APIs
+Aaj ke main components ke alawa ye names bhi familiar hone chahiye.
+Name	Purpose
+Button	Basic clickable button
+Switch	On/off control
+Modal	Display content above a screen
+SectionList	Display grouped lists
+KeyboardAvoidingView	Adjust layout around keyboard
+StatusBar	Control status bar appearance
+RefreshControl	Pull-to-refresh functionality
+Animated	Create animations
+BackHandler	Handle Android back button
+PermissionsAndroid	Android permission handling
+
+Official complete reference: All Core Components and APIs. 
+React Native+1
+
+
+You don't need to memorize everything. Learn how to read documentation and select the right component for a particular requirement.
+14. Revision notes
+Important concepts
+Five most important takeaways
+1. Core Components: Ready-made building blocks used to create mobile UI.
+2. View and Text: View creates containers; Text displays textual content.
+3. TextInput and Pressable: Used for user interaction.
+4. FlatList and ScrollView: Used to display scrollable content, with different rendering strategies.
+5. APIs: Provide access to device features and system functionality.
+Quick revision — Hinglish
+- View ko container samjho.
+- Text ko information display karne ke liye use karo.
+- Image se pictures show karo.
+- TextInput se user input lo.
+- Pressable se buttons interactive banao.
+- FlatList se large lists display karo.
+- ScrollView se small scrollable content banao.
+- Alert se popup show karo.
+- Platform se Android/iOS identify karo.
+- StyleSheet se styling organize karo.
+15. Knowledge test — Answer these five questions
+Ab tumhari understanding check karte hain.
+Day 06 Knowledge Test
+0/5 answered
+
+Q1. Which component is primarily used as a container?
+
+Text
+
+View
+
+Image
+
+TextInput
+
+
+
+
+Q2. Which component is better suited for large lists?
+
+ScrollView
+
+Text
+
+FlatList
+
+Image
+
+
+
+
+Q3. Which component accepts keyboard input?
+
+Pressable
+
+TextInput
+
+View
+
+Alert
+
+
+
+
+Q4. Which API identifies Android or iOS?
+
+Dimensions
+
+Alert
+
+Platform
+
+Linking
+
+
+
+
+Q5. Which component detects user touch interactions?
+
+Pressable
+
+Image
+
+StyleSheet
+
+ActivityIndicator
+
+
+
+Submit answers
+16. Your 3-hour study timetable
+Time	Activity
+30 minutes	Core Components theory
+30 minutes	APIs and documentation
+60 minutes	Write and run practical code
+30 minutes	Solve exercises
+20 minutes	Interview preparation
+10 minutes	Revision
+
+Total: 3 hours.
+17. Homework and completion checklist
+Day 06 progress
+0%
+
+
+
+[ ] Understand the difference between Core Components and APIs.
+[ ] Practice View, Text and Image.
+[ ] Practice TextInput and Pressable.
+[ ] Understand ScrollView vs FlatList.
+[ ] Practice StyleSheet.
+[ ] Understand Alert, Dimensions and Platform.
+[ ] Write the Student Task App independently.
+[ ] Complete all 15 exercises.
+[ ] Answer all 10 interview questions.
+[ ] Complete the five-question knowledge test.
+0 of 10 completed
+
+18. Learning progress and next lesson
+Your course progression:
+Day	Topic	Status
+Day 01	Introduction to React Native	Previous lesson
+Day 02	Prerequisites	Previous lesson
+Day 03	Learning strategy	Previous lesson
+Day 04	What is React Native and why use it?	Previous lesson
+Day 05	Getting Started, VS Code snippets and learning paths	Previous lesson
+Day 06	Core Components and APIs	Current lesson
+
+I have the previous lesson titles, but not complete records of every exercise you completed. So I won't assume that every concept is mastered.
+
+Suggested next topic: Day 07 — Core Components and APIs: Practical Deep Dive and Component Composition (depending on your course sequence).
+
+Your assignment
+Before moving to Day 07, I want you to do three things:
+1. Write the Student Task App code yourself.
+2. Run it on your Android phone.
+3. Answer the five knowledge-test questions.
